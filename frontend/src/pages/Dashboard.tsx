@@ -1,13 +1,12 @@
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
-
-import { 
-  Map, 
-  Award, 
-  Users, 
-  AlertTriangle, 
-  BookOpen, 
-  Shield, 
+import {
+  Map,
+  Award,
+  Users,
+  AlertTriangle,
+  BookOpen,
+  Shield,
   Bell,
   LogOut,
   Target,
@@ -28,9 +27,9 @@ export default function Dashboard() {
   const { t } = useTranslation()
 
   const userStats = {
-    name: "Priya Sharma",
+    name: "Mansi Gahlawat",
     school: "Government Senior Secondary School, Ludhiana",
-    level: t("dashboard.level"), // translated
+    level: t("dashboard.level"),
     points: 2850,
     badges: 12,
     completedDrills: 8,
@@ -41,7 +40,7 @@ export default function Dashboard() {
     <SidebarProvider>
       <div className="min-h-screen flex w-full bg-gradient-surface">
         <AppSidebar />
-        
+
         <div className="flex-1 flex flex-col">
           {/* Header */}
           <header className="bg-card/80 backdrop-blur-xl border-b border-border/50 sticky top-0 z-40">
@@ -52,7 +51,9 @@ export default function Dashboard() {
                   <h1 className="text-xl font-bold bg-gradient-to-r from-primary to-secondary-brand bg-clip-text text-transparent">
                     {t("dashboard.title")}
                   </h1>
-                  <p className="text-sm text-muted-foreground">{t("dashboard.subtitle")}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {t("dashboard.subtitle")}
+                  </p>
                 </div>
               </div>
 
@@ -92,13 +93,19 @@ export default function Dashboard() {
                         </div>
                         <div className="flex items-center space-x-2">
                           <Target className="h-4 w-4 text-secondary-brand" />
-                          <span className="text-sm">{userStats.points} {t("dashboard.points")}</span>
+                          <span className="text-sm">
+                            {userStats.points} {t("dashboard.points")}
+                          </span>
                         </div>
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="text-3xl font-bold gradient-text mb-2">{userStats.learningProgress}%</div>
-                      <p className="text-sm text-muted-foreground mb-2">{t("dashboard.learningProgress")}</p>
+                      <div className="text-3xl font-bold gradient-text mb-2">
+                        {userStats.learningProgress}%
+                      </div>
+                      <p className="text-sm text-muted-foreground mb-2">
+                        {t("dashboard.learningProgress")}
+                      </p>
                       <Progress value={userStats.learningProgress} className="w-32" />
                     </div>
                   </div>
@@ -114,7 +121,9 @@ export default function Dashboard() {
                     <Award className="h-6 w-6 text-white" />
                   </div>
                   <div className="text-2xl font-bold mb-1">{userStats.badges}</div>
-                  <p className="text-sm text-muted-foreground">{t("dashboard.badgesEarned")}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {t("dashboard.badgesEarned")}
+                  </p>
                 </CardContent>
               </Card>
 
@@ -124,7 +133,9 @@ export default function Dashboard() {
                     <Shield className="h-6 w-6 text-white" />
                   </div>
                   <div className="text-2xl font-bold mb-1">{userStats.completedDrills}</div>
-                  <p className="text-sm text-muted-foreground">{t("dashboard.drillsCompleted")}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {t("dashboard.drillsCompleted")}
+                  </p>
                 </CardContent>
               </Card>
 
@@ -134,7 +145,9 @@ export default function Dashboard() {
                     <Users className="h-6 w-6 text-white" />
                   </div>
                   <div className="text-2xl font-bold mb-1">156</div>
-                  <p className="text-sm text-muted-foreground">{t("dashboard.leaderboardRank")}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {t("dashboard.leaderboardRank")}
+                  </p>
                 </CardContent>
               </Card>
 
@@ -144,7 +157,9 @@ export default function Dashboard() {
                     <Zap className="h-6 w-6 text-white" />
                   </div>
                   <div className="text-2xl font-bold mb-1">5</div>
-                  <p className="text-sm text-muted-foreground">{t("dashboard.emergencyTrainings")}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {t("dashboard.emergencyTrainings")}
+                  </p>
                 </CardContent>
               </Card>
             </div>
@@ -167,13 +182,19 @@ export default function Dashboard() {
                           <Map className="h-5 w-5 text-white" />
                         </div>
                         <div>
-                          <h3 className="font-semibold">{t("dashboard.moduleFloodSafety")}</h3>
-                          <p className="text-sm text-muted-foreground">{t("dashboard.moduleFloodSafetyDesc")}</p>
+                          <h3 className="font-semibold">
+                            {t("dashboard.moduleFloodSafety")}
+                          </h3>
+                          <p className="text-sm text-muted-foreground">
+                            {t("dashboard.moduleFloodSafetyDesc")}
+                          </p>
                         </div>
                       </div>
                       <div className="text-right">
                         <div className="text-lg font-bold text-success">85%</div>
-                        <div className="text-xs text-muted-foreground">{t("dashboard.complete")}</div>
+                        <div className="text-xs text-muted-foreground">
+                          {t("dashboard.complete")}
+                        </div>
                       </div>
                     </div>
 
@@ -183,13 +204,19 @@ export default function Dashboard() {
                           <AlertTriangle className="h-5 w-5 text-white" />
                         </div>
                         <div>
-                          <h3 className="font-semibold">{t("dashboard.moduleIndustrialSafety")}</h3>
-                          <p className="text-sm text-muted-foreground">{t("dashboard.moduleIndustrialSafetyDesc")}</p>
+                          <h3 className="font-semibold">
+                            {t("dashboard.moduleIndustrialSafety")}
+                          </h3>
+                          <p className="text-sm text-muted-foreground">
+                            {t("dashboard.moduleIndustrialSafetyDesc")}
+                          </p>
                         </div>
                       </div>
                       <div className="text-right">
                         <div className="text-lg font-bold text-secondary-brand">45%</div>
-                        <div className="text-xs text-muted-foreground">{t("dashboard.inProgress")}</div>
+                        <div className="text-xs text-muted-foreground">
+                          {t("dashboard.inProgress")}
+                        </div>
                       </div>
                     </div>
 
@@ -199,12 +226,18 @@ export default function Dashboard() {
                           <Shield className="h-5 w-5 text-muted-foreground" />
                         </div>
                         <div>
-                          <h3 className="font-semibold">{t("dashboard.moduleEarthquake")}</h3>
-                          <p className="text-sm text-muted-foreground">{t("dashboard.moduleEarthquakeDesc")}</p>
+                          <h3 className="font-semibold">
+                            {t("dashboard.moduleEarthquake")}
+                          </h3>
+                          <p className="text-sm text-muted-foreground">
+                            {t("dashboard.moduleEarthquakeDesc")}
+                          </p>
                         </div>
                       </div>
                       <div className="text-right">
-                        <div className="text-lg font-bold text-muted-foreground">{t("dashboard.locked")}</div>
+                        <div className="text-lg font-bold text-muted-foreground">
+                          {t("dashboard.locked")}
+                        </div>
                       </div>
                     </div>
                   </CardContent>
@@ -227,8 +260,12 @@ export default function Dashboard() {
                         <Award className="h-4 w-4 text-white" />
                       </div>
                       <div>
-                        <div className="font-semibold text-sm">{t("dashboard.achievementFloodSafety")}</div>
-                        <div className="text-xs text-muted-foreground">2 {t("dashboard.daysAgo")}</div>
+                        <div className="font-semibold text-sm">
+                          {t("dashboard.achievementFloodSafety")}
+                        </div>
+                        <div className="text-xs text-muted-foreground">
+                          2 {t("dashboard.daysAgo")}
+                        </div>
                       </div>
                     </div>
                     <div className="flex items-center space-x-3 p-3 bg-gradient-to-r from-primary/10 to-primary/5 rounded-lg">
@@ -236,8 +273,12 @@ export default function Dashboard() {
                         <Shield className="h-4 w-4 text-white" />
                       </div>
                       <div>
-                        <div className="font-semibold text-sm">{t("dashboard.achievementDrillMaster")}</div>
-                        <div className="text-xs text-muted-foreground">1 {t("dashboard.weekAgo")}</div>
+                        <div className="font-semibold text-sm">
+                          {t("dashboard.achievementDrillMaster")}
+                        </div>
+                        <div className="text-xs text-muted-foreground">
+                          1 {t("dashboard.weekAgo")}
+                        </div>
                       </div>
                     </div>
                   </CardContent>
