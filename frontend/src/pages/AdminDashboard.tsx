@@ -23,7 +23,7 @@ interface AlertRecord {
 }
 
 interface AdminDashboardProps {
-  alerts: any[];
+  alerts: AlertRecord[];
 }
 
 const AdminDashboard: React.FC<AdminDashboardProps> = ({ alerts: initialAlerts }) => {

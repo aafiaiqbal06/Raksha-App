@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { useEffect } from 'react'
 import { useTranslation } from "react-i18next"
 import {
   Map,
@@ -20,6 +21,7 @@ import { ThemeToggle } from "@/components/theme-toggle"
 import { AppSidebar } from "@/components/sidebar"
 import { useNavigate } from "react-router-dom"
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
+import { EmergencyTools } from "./EmergencyTools" // Import the EmergencyTools component
 
 export default function Dashboard() {
   const navigate = useNavigate()
@@ -36,6 +38,20 @@ export default function Dashboard() {
     learningProgress: 75
   }
 
+  // Add this effect to initialize speech synthesis voices
+useEffect(() => {
+  if ('speechSynthesis' in window) {
+    // Load voices
+    const loadVoices = () => {
+      const voices = speechSynthesis.getVoices();
+      console.log('Available voices:', voices.map(v => `${v.name} (${v.lang})`));
+    };
+
+    // Some browsers need this event to load voices
+    speechSynthesis.onvoiceschanged = loadVoices;
+    loadVoices(); // Initial load
+  }
+}, []);
   return (
     <SidebarProvider>
       <div className="min-h-screen flex w-full bg-gradient-surface">
@@ -284,27 +300,8 @@ export default function Dashboard() {
                   </CardContent>
                 </Card>
 
-                {/* Emergency Tools */}
-                <Card className="glass-card animate-slide-up-1">
-                  <CardHeader>
-                    <CardTitle className="flex items-center text-emergency">
-                      <AlertTriangle className="h-5 w-5 mr-2" />
-                      {t("dashboard.quickEmergencyAccess")}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-3">
-                    <Button variant="emergency" className="w-full text-left justify-start">
-                      <AlertTriangle className="h-4 w-4 mr-2" />
-                      {t("dashboard.emergencySOS")}
-                    </Button>
-                    <Button variant="outline" className="w-full text-left justify-start hover-lift">
-                      {t("dashboard.emergencyContacts")}
-                    </Button>
-                    <Button variant="outline" className="w-full text-left justify-start hover-lift">
-                      {t("dashboard.safetyGuidelines")}
-                    </Button>
-                  </CardContent>
-                </Card>
+                {/* Emergency Tools - REPLACED WITH NEW COMPONENT */}
+                <EmergencyTools />
               </div>
             </div>
           </main>
